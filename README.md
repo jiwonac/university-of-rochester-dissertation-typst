@@ -89,7 +89,11 @@ with `#indent` to indent it, as LaTeX does after a blank line.
 
 Install URW Nimbus Roman and Nimbus Mono (`fonts-urw-base35` on Debian and
 Ubuntu), the fonts of pdfTeX's `times` package. Math uses New Computer Modern
-Math, which Typst bundles. On typst.app, upload the fonts to the project.
+Math, which Typst bundles.
+
+typst.app does not include Nimbus Roman or Nimbus Mono; upload their `.otf`
+files from [urw-base35-fonts](https://github.com/ArtifexSoftware/urw-base35-fonts)
+to the project. Without them, the text falls back to Typst's default font.
 
 For line breaks closer to LaTeX's, build "Nimbus Roman TeX", Nimbus Roman with
 TeX's kerning, with
