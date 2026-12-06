@@ -1,0 +1,31 @@
+[package]
+name = "meliora-rochester"
+version = "0.1.0"
+entrypoint = "lib.typ"
+authors = ["Jiwon Chang <@jiwonac>"]
+license = "MIT AND MIT-0"
+description = "Dissertation at the University of Rochester."
+repository = "https://github.com/jiwonac/meliora-rochester-typst"
+keywords = ["University of Rochester", "Rochester", "dissertation", "thesis", "PhD"]
+categories = ["thesis"]
+compiler = "0.14.0"
+exclude = [
+  ".github",
+  "_typos.toml",
+  "docs",
+  "tests",
+  "tools",
+  "data",
+  "scratch",
+  "build",
+  "pyproject.toml",
+  "uv.lock",
+  "CLAUDE.md",
+  "TASKS.md",
+  "NEXT.md",
+]
+
+[template]
+path = "template"
+entrypoint = "main.typ"
+thumbnail = "thumbnail.png"

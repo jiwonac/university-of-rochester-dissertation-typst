@@ -1,0 +1,16 @@
+# Spell check: `uvx typos`.
+[files]
+# Raw downloads and generated test data.
+extend-exclude = ["docs/knowledge/source", "docs/knowledge/typst-docs", "data", "tests/reference", "*.csl", "*.bib"]
+
+[default.extend-identifiers]
+# TeX's OT1 font encoding.
+OT1 = "OT1"
+ot1 = "ot1"
+OT1_GLYPHS = "OT1_GLYPHS"
+
+[default.extend-words]
+# OT1, and "PNGs".
+OT = "OT"
+ot = "ot"
+PN = "PN"

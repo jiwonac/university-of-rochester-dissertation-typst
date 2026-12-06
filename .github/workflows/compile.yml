@@ -1,0 +1,33 @@
+# Compile the template and the edge-case test with the oldest supported and
+# the newest Typst. The LaTeX comparisons (tests/run.sh) need TeX Live and the
+# TeX-kerned fonts, and run locally.
+name: Compile
+on: [push, pull_request]
+jobs:
+  compile:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        typst: ["0.14.0", "^0.15.0"]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: typst-community/setup-typst@v5
+        with:
+          typst-version: ${{ matrix.typst }}
+      - name: Install the fonts of LaTeX's times package
+        run: sudo apt-get install -y fonts-urw-base35 fonts-texgyre
+      - name: Compile a project made with typst init
+        run: |
+          version=$(grep -m1 '^version' typst.toml | cut -d '"' -f 2)
+          mkdir -p "$RUNNER_TEMP/packages/preview/meliora-rochester"
+          ln -s "$PWD" "$RUNNER_TEMP/packages/preview/meliora-rochester/$version"
+          cd "$RUNNER_TEMP"
+          typst init --package-path packages "@preview/meliora-rochester:$version" project
+          typst compile --package-path packages project/main.typ 2> log.txt
+          cat log.txt
+          ! grep -E '^(warning|error)' log.txt
+      - name: Compile the edge cases without warnings
+        run: |
+          typst compile --root . tests/edge/edge.typ "$RUNNER_TEMP/edge.pdf" 2> log.txt
+          cat log.txt
+          ! grep -E '^(warning|error)' log.txt

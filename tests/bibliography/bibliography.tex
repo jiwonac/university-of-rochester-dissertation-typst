@@ -1,0 +1,26 @@
+% Bibliography test: plainnat entry types and natbib citation forms.
+\documentclass[12pt,leqno]{report}
+\usepackage[round]{natbib}
+\usepackage{ur_thesis}
+\usepackage{times}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\definecolor{darkblue}{rgb}{0, 0, 0.5}
+\hypersetup{colorlinks=true,citecolor=darkblue, linkcolor=darkblue, urlcolor=darkblue}
+\begin{document}
+\sloppy
+\title{Bibliography Test}
+\author{A. Student}
+\thesissupervisor{Professor X. Y. Zee}
+\thesisdepartment{Department of Computer Science}
+\maketitle
+\tableofcontents
+\chapter{Citations}
+
+Two authors \citet{Smith2001}, same authors and year \citet{Smith2001b}, three authors
+\citet{Lee2010}, \citep{Garcia2015}, \citep{Turner1999}, editor \citep{Edited2005},
+\citep{Report2012}, \citep{Doctor2018}, \citep{Web2020}, \citep{Draft2021}.
+
+\bibliographystyle{plainnat}
+\bibliography{types}
+\end{document}
