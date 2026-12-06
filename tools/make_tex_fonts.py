@@ -1,3 +1,7 @@
+# /// script
+# requires-python = ">=3.13"
+# dependencies = ["fonttools>=4.68.0"]
+# ///
 """Build "Nimbus Roman TeX": URW Nimbus Roman with TeX's Times kerning and ligatures.
 
 pdfTeX's ``times`` package sets text in URW Nimbus Roman but takes kerning

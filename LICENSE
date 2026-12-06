@@ -48,6 +48,4 @@ Attribution: this package reproduces the layout of the LaTeX template
 (https://www.overleaf.com/latex/templates/university-of-rochester-dissertation/vytybmqytypw),
 licensed under Creative Commons Attribution 4.0 International
 (https://creativecommons.org/licenses/by/4.0/). Changes: the layout is
-reimplemented in Typst. In the repository (not in the package),
-tests/latex/ur_thesis.sty and tests/sample/references.bib are copied from that
-template, and tests/sample/main.typ is adapted from its main.tex.
+reimplemented in Typst.

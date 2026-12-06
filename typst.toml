@@ -9,21 +9,7 @@ repository = "https://github.com/jiwonac/meliora-rochester-typst"
 keywords = ["University of Rochester", "Rochester", "dissertation", "thesis", "PhD"]
 categories = ["thesis"]
 compiler = "0.14.0"
-exclude = [
-  ".github",
-  "_typos.toml",
-  "docs",
-  "tests",
-  "tools",
-  "data",
-  "scratch",
-  "build",
-  "pyproject.toml",
-  "uv.lock",
-  "CLAUDE.md",
-  "TASKS.md",
-  "NEXT.md",
-]
+exclude = [".github", "_typos.toml", "example.pdf", "tools"]
 
 [template]
 path = "template"

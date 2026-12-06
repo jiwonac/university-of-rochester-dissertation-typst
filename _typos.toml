@@ -1,7 +1,7 @@
 # Spell check: `uvx typos`.
 [files]
 # Raw downloads and generated test data.
-extend-exclude = ["docs/knowledge/source", "docs/knowledge/typst-docs", "data", "tests/reference", "*.csl", "*.bib"]
+extend-exclude = ["docs/knowledge/source", "docs/knowledge/typst-docs", "data", "tests/reference", "*.csl", "*.bib", "*.pdf"]
 
 [default.extend-identifiers]
 # TeX's OT1 font encoding.

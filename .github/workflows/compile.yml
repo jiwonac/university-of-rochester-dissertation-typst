@@ -1,6 +1,5 @@
-# Compile the template and the edge-case test with the oldest supported and
-# the newest Typst. The LaTeX comparisons (tests/run.sh) need TeX Live and the
-# TeX-kerned fonts, and run locally.
+# Compile a project made from the template with the oldest supported and the
+# newest Typst, failing on warnings.
 name: Compile
 on: [push, pull_request]
 jobs:
@@ -24,10 +23,5 @@ jobs:
           cd "$RUNNER_TEMP"
           typst init --package-path packages "@preview/meliora-rochester:$version" project
           typst compile --package-path packages project/main.typ 2> log.txt
-          cat log.txt
-          ! grep -E '^(warning|error)' log.txt
-      - name: Compile the edge cases without warnings
-        run: |
-          typst compile --root . tests/edge/edge.typ "$RUNNER_TEMP/edge.pdf" 2> log.txt
           cat log.txt
           ! grep -E '^(warning|error)' log.txt
